@@ -1,6 +1,6 @@
 // Service worker: la app funciona sin conexión una vez abierta.
 // Cambia VERSION cuando actualices archivos para que se descarguen de nuevo.
-const VERSION = "v1";
+const VERSION = "v2";
 const CACHE = `aprender-a-dibujar-${VERSION}`;
 const ASSETS = [
   "./",

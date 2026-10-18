@@ -11,10 +11,35 @@
   --blue: #4682c8;
   --blue-soft: rgba(70, 130, 200, .12);
   --ok: #5b8a5a;
+  --strong: #2a2926;
+  --strong-ink: #f3eee4;
+  --strong-ink-2: #d9d2c4;
+  --strong-muted: #b7af9f;
+  --strong-accent: #f0a48f;
   --radius: 14px;
   --serif: "Fraunces", Georgia, serif;
   --sans: "Nunito Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  color-scheme: light;
+  color-scheme: light dark;
+}
+
+/* Tema oscuro: sigue al sistema. La hoja del lienzo sigue siendo papel claro. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #1b1a18;
+    --paper-2: #2a2825;
+    --card: #23211e;
+    --ink: #ece6da;
+    --ink-2: #c4bdb0;
+    --muted: #9c9589;
+    --line: #3a3732;
+    --accent: #d2603f;
+    --accent-ink: #b44e30;
+    --blue: #6f9fd8;
+    --blue-soft: rgba(111, 159, 216, .16);
+    --ok: #5f8f5e;
+    --strong: #302d29;
+    --strong-ink: #f3eee4;
+  }
 }
 
 * { box-sizing: border-box; }
@@ -93,11 +118,11 @@ main { max-width: 860px; margin: 0 auto; padding: 28px max(20px, env(safe-area-i
 
 .next-card {
   display: flex; gap: 20px; align-items: flex-end; justify-content: space-between; flex-wrap: wrap;
-  background: var(--ink); color: var(--paper); border-radius: 20px; padding: 26px; text-decoration: none; margin-bottom: 16px;
+  background: var(--strong); color: var(--strong-ink); border-radius: 20px; padding: 26px; text-decoration: none; margin-bottom: 16px;
 }
 .next-card h2 { font-size: 30px; }
-.next-card p { color: #d9d2c4; max-width: 50ch; margin-bottom: 0; }
-.next-card .eyebrow { color: #f0a48f; }
+.next-card p { color: var(--strong-ink-2); max-width: 50ch; margin-bottom: 0; }
+.next-card .eyebrow { color: var(--strong-accent); }
 .next-card.done { background: var(--ok); }
 
 .quick { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 28px; }
@@ -157,12 +182,12 @@ main { max-width: 860px; margin: 0 auto; padding: 28px max(20px, env(safe-area-i
 .fig figcaption { margin-top: 10px; font-size: 14px; color: var(--muted); text-align: center; }
 .caps { display: flex; justify-content: space-around; gap: 8px; list-style: none; margin: 0; padding: 0; }
 
-.exercise { background: var(--ink); color: var(--paper); border-radius: 20px; padding: 24px; margin: 36px 0 18px; }
-.exercise .eyebrow { color: #f0a48f; }
-.exercise ol { padding-left: 1.2em; color: #e3dccf; }
+.exercise { background: var(--strong); color: var(--strong-ink); border-radius: 20px; padding: 24px; margin: 36px 0 18px; }
+.exercise .eyebrow { color: var(--strong-accent); }
+.exercise ol { padding-left: 1.2em; color: var(--strong-ink-2); }
 .exercise li { margin: 4px 0; }
 .ex-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 18px; }
-.ex-actions .muted { color: #b7af9f; }
+.ex-actions .muted { color: var(--strong-muted); }
 .exercise .btn.primary { border-color: var(--accent); }
 
 .review { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px; }
@@ -192,7 +217,7 @@ main { max-width: 860px; margin: 0 auto; padding: 28px max(20px, env(safe-area-i
 
 .card-block { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px; margin-bottom: 16px; }
 .field { display: grid; gap: 6px; margin-bottom: 14px; font-weight: 600; }
-.field select { font: inherit; font-weight: 400; min-height: 46px; padding: 8px 12px; border-radius: 10px; border: 1.5px solid var(--line); background: #fff; }
+.field select { font: inherit; font-weight: 400; min-height: 46px; padding: 8px 12px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--card); color: var(--ink); }
 .links { padding-left: 1.1em; }
 .links li { margin: 6px 0; }
 
@@ -251,8 +276,14 @@ body.in-studio main { max-width: none; padding: 0; }
   .tools .sep { width: 1px; height: 28px; }
 }
 
-.brief { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; background: rgba(243,238,228,.75); backdrop-filter: blur(3px); padding: 20px; }
+.brief { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; background: color-mix(in srgb, var(--paper) 75%, transparent); backdrop-filter: blur(3px); padding: 20px; }
 .brief[hidden] { display: none; }
 .brief-card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 24px; max-width: 480px; width: 100%; box-shadow: 0 20px 60px rgba(60,40,10,.18); }
 .brief-card ol { padding-left: 1.2em; color: var(--ink-2); }
 .brief-card .btn { width: 100%; margin-top: 6px; }
+
+/* Acento como texto en oscuro: más claro para mantener contraste AA. */
+@media (prefers-color-scheme: dark) {
+  .eyebrow, .btn.danger, .st-timer.over, .tool.save { color: #e98a6f; }
+  .btn.danger { border-color: #e98a6f; }
+}
